@@ -8,7 +8,7 @@ import os
 pygame.init()
 pygame.mouse.set_visible(False)
 
-WIDTH, HEIGHT = 1100, 700
+WIDTH, HEIGHT = 1920, 1080
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Drone vs Sphero - Browser Edition")
 clock = pygame.time.Clock()
