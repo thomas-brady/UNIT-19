@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: sphero-bolt-game
+    runtime: static
+    rootDir: sphero-bolt-browser-edition
+    buildCommand: pip install pygbag && python build.py
+    staticPublishPath: dist
