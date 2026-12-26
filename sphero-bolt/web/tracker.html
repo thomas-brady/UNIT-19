@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+  <title>Track the BOLT</title>
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+<header><h1>Track the BOLT</h1><span>Keep the Sphero in the middle of your drone's camera.</span><a href="index.html">Home</a></header>
+<main>
+  <div class="stage">
+    <canvas id="view" width="640" height="360"></canvas>
+    <div class="hud">
+      <div>Time<b id="hTime">-</b></div><div>Score<b id="hScore">0</b></div><div>Multiplier<b id="hMult">x1</b></div>
+      <div>Lock<b id="hLock">0.0s</b></div><div>Target<b id="hSeen">-</b></div>
+    </div>
+    <div class="row">
+      <button id="start" class="go">Start round (Enter)</button>
+      <select id="length"><option value="60">60 s</option><option value="120" selected>120 s</option><option value="180">180 s</option></select>
+      <button id="panic" class="danger">Stop BOLT + hover (Space)</button>
+      <button id="csv" disabled>Download round data (CSV)</button>
+    </div>
+    <p class="status" id="message">Step 1: choose a video source.</p>
+  </div>
+
+  <aside>
+    <section>
+      <h2>1. Video</h2>
+      <div class="row">
+        <button id="srcTello" hidden>Tello (via Pi)</button>
+        <button id="srcCamera">Camera / capture card</button>
+        <button id="srcScreen">Screen or window</button>
+      </div>
+      <select id="cameras" hidden></select>
+    </section>
+
+    <section id="dronePanel" hidden>
+      <h2>2. Tello</h2>
+      <div class="row">
+        <button data-cmd="connect">Connect</button>
+        <button data-cmd="takeoff" class="go">Take off (T)</button>
+        <button data-cmd="land">Land (L)</button>
+        <button data-cmd="emergency" class="danger">Motors off</button>
+      </div>
+      <label>Flown with <select id="pilotPad"></select></label>
+      <label>Stick strength <input type="range" id="droneSpeed" min="20" max="100" value="40"></label>
+      <p class="status" id="droneStatus"></p>
+    </section>
+
+    <section>
+      <h2>3. Sphero BOLT</h2>
+      <div class="row"><button id="boltConnect">Connect by Bluetooth</button><button id="boltOff" disabled>Disconnect</button></div>
+      <label>Driven by <select id="boltMode">
+        <option value="auto">Auto: roams during a round</option>
+        <option value="manual">Second player</option>
+        <option value="none">Another app or by hand</option>
+      </select></label>
+      <label>Second player uses <select id="boltPad"></select></label>
+      <label>BOLT speed <input type="range" id="boltSpeed" min="30" max="180" value="60"></label>
+      <label>Auto difficulty <select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+      <div class="row"><button id="aim">Aim: turn tail light</button><button id="aimSet">Set as forward</button></div>
+      <p class="status" id="boltStatus">Not connected. The game also works if something else drives it.</p>
+    </section>
+
+    <section>
+      <h2>4. Detection</h2>
+      <label>BOLT colour <select id="colour">
+        <option value="255,0,255">Magenta</option><option value="0,255,0">Green</option>
+        <option value="0,0,255">Blue</option><option value="0,255,255">Cyan</option>
+      </select></label>
+      <label>Colour tolerance <input type="range" id="tolerance" min="6" max="40" value="18"></label>
+      <label>Minimum saturation <input type="range" id="sat" min="20" max="90" value="45"></label>
+      <label>Aim point height <input type="range" id="aimY" min="20" max="80" value="50"></label>
+      <p class="status">Click the BOLT in the video to match its exact colour.</p>
+    </section>
+
+    <section><h2>Best rounds</h2><ol id="board"></ol></section>
+
+    <section>
+      <h2>Controls and help</h2>
+      <details><summary>Flying</summary>
+        Gamepad: left stick = up/down and turn, right stick = move. Start = take off or land, B = land, LB+RB = motors off.<br>
+        Keyboard: W/S up/down, A/D turn, arrows move, T take off, L land.</details>
+      <details><summary>Second player (BOLT)</summary>I J K L keys, or the left stick of their own gamepad.</details>
+      <details><summary>Bluetooth</summary>Needs Chrome, Edge or Chromium over HTTPS or localhost. On Raspberry Pi/Linux, enable
+        "Experimental Web Platform features" in chrome://flags and restart the browser.</details>
+      <details><summary>Safety</summary>Fly with prop guards in a clear room, away from faces and pets. "Motors off" makes the drone drop.
+        Keep this page visible while flying: it lands the drone if it goes silent.</details>
+    </section>
+  </aside>
+</main>
+<img id="mjpeg" alt="">
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
