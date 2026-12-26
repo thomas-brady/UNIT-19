@@ -1,0 +1,29 @@
+:root { color-scheme: dark; --bg:#080c12; --panel:#121a24; --line:#284055; --cyan:#3cd2f0; --green:#3cdc78; --red:#eb4646; --yellow:#f5cd41; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:#f0f5fa; font:15px/1.4 system-ui, Arial, sans-serif; }
+h1 { color:var(--cyan); margin:0; font-size:1.5rem; } h2 { font-size:1rem; color:var(--yellow); margin:0 0 8px; }
+a { color:var(--cyan); }
+header { display:flex; gap:16px; align-items:baseline; padding:10px 16px; flex-wrap:wrap; }
+main { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:12px; padding:0 16px 16px; align-items:start; }
+@media (max-width:900px) { main { grid-template-columns:1fr; } }
+.stage { position:sticky; top:8px; }
+@media (max-width:900px) { .stage { position:static; } }
+canvas#view { width:100%; aspect-ratio:16/9; background:#000; border:1px solid var(--line); border-radius:8px; cursor:crosshair; display:block; }
+.hud { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:8px 0; }
+.hud div { background:var(--panel); border-radius:6px; padding:6px; text-align:center; }
+.hud b { display:block; font-size:1.3rem; }
+section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:10px; }
+button, select, input { font:inherit; color:inherit; }
+button, select { background:#1d2a38; border:1px solid var(--line); border-radius:6px; padding:7px 10px; }
+button { cursor:pointer; } button:hover { border-color:var(--cyan); } button:disabled { opacity:.45; cursor:default; }
+button.go { background:#1e6e41; } button.danger { background:#822d2d; }
+.row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+label { display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:6px; }
+input[type=range] { width:55%; }
+.status { color:#a9b8c8; margin:4px 0 0; min-height:1.4em; }
+ol { margin:0; padding-left:20px; }
+details { margin-bottom:6px; }
+img#mjpeg { position:fixed; left:-10000px; width:640px; height:360px; }
+body.home { text-align:center; padding:40px 16px; }
+.card { display:block; max-width:420px; margin:14px auto; padding:18px; background:var(--panel); border:2px solid var(--line); border-radius:14px; text-decoration:none; color:inherit; }
+.card:hover { border-color:var(--cyan); } .card strong { display:block; font-size:1.3rem; }
